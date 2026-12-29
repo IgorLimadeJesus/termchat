@@ -21,7 +21,7 @@ python termchat.py chat --insecure-local --identity alice.json
 python termchat.py chat --insecure-local --identity bob.json
 ```
 
-Use `/id` para ver o seu ID. Passe o ID para a outra pessoa e digite `/conectar ID`. Ela receberá um convite e poderá usar `/aceitar` ou `/recusar` (com o ID se houver vários convites). Após aceitar, ambos podem simplesmente digitar as mensagens e pressionar Enter. Use `/sair` para encerrar a conversa e `/quit` para fechar o programa. Na primeira conexão, o servidor registra o ID e o segredo. Depois, exige o mesmo segredo.
+Use `/id` para ver o seu ID. Passe o ID para a outra pessoa e digite `/conectar ID`. Ela receberá um convite e poderá usar `/aceitar` ou `/recusar` (com o ID se houver vários convites). Após aceitar, basta digitar as mensagens e pressionar Enter. Para adicionar outra pessoa à mesma conversa, use `/conectar ID` novamente; o limite é 10 participantes. `/pessoas` mostra quem está na conversa, `/sair` sai dela e `/quit` fecha o programa. Na primeira conexão, o servidor registra o ID e o segredo. Depois, exige o mesmo segredo. Cada pessoa deve ter seu próprio arquivo de identidade. Se o mesmo ID abrir outra sessão, a sessão anterior é substituída.
 
 ## Uso pela internet com sua VPS
 

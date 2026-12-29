@@ -2,7 +2,7 @@
 
 ## Project Structure & Module Organization
 
-`termchat.py` contains the terminal client, TLS relay server, and protocol. `client_windows.py` is the preconfigured Windows entry point; `build_windows.ps1` packages it. `tests/test_termchat.py` covers identities, invitations, messaging, authentication, and shutdown. `deploy/` holds the systemd unit and certificate renewal hook. `README.md` explains local use and VPS setup. Runtime identities and SQLite databases stay outside version control; see `.gitignore`.
+`termchat.py` contains the terminal client, TLS relay server, and group protocol. `client_windows.py` is the preconfigured Windows entry point; `build_windows.ps1` packages it. `tests/test_termchat.py` covers identities, invitations, groups, messaging, authentication, and shutdown. `deploy/` holds the systemd unit and certificate renewal hook. `README.md` explains local use and VPS setup. Runtime identities and SQLite databases stay outside version control; see `.gitignore`.
 
 ## Build, Test, and Development Commands
 
