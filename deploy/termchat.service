@@ -1,0 +1,20 @@
+[Unit]
+Description=TermChat TLS relay
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=apiuser
+Group=apiuser
+WorkingDirectory=/home/apiuser/termchat
+ExecStart=/usr/bin/python3 /home/apiuser/termchat/termchat.py server --host 0.0.0.0 --port 8765 --db /home/apiuser/.local/share/termchat/users.sqlite3 --cert /home/apiuser/.local/share/termchat/fullchain.pem --key /home/apiuser/.local/share/termchat/privkey.pem
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/home/apiuser/.local/share/termchat
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

@@ -39,6 +39,16 @@ python3 termchat.py chat --host chat.exemplo.com --port 8765
 
 O cliente valida o certificado TLS do servidor. Para uma autoridade certificadora privada, adicione `--ca-file /caminho/ca.pem`. O modo sem TLS (`--insecure-local`) aceita apenas localhost.
 
+### Instância em `chat.rittech.com.br`
+
+O servidor está configurado como `termchat.service` na VPS e usa a porta TCP 8765. Para conectar pelo terminal:
+
+```sh
+python termchat.py chat --host chat.rittech.com.br --port 8765
+```
+
+Os arquivos da unidade systemd e do hook de renovação do certificado estão em `deploy/`. Na VPS, verifique o serviço com `systemctl status termchat.service` e os logs com `journalctl -u termchat.service -n 50 --no-pager`.
+
 Esta primeira versão não tem mensagens offline, histórico, busca de usuários ou criptografia de ponta a ponta. A VPS consegue ler as mensagens durante a retransmissão. Não compartilhe `identity.json` nem inclua o banco de dados e a chave TLS no repositório.
 
 ## Testes
