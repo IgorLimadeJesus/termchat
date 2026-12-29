@@ -49,6 +49,14 @@ python termchat.py chat --host chat.rittech.com.br --port 8765
 
 Os arquivos da unidade systemd e do hook de renovação do certificado estão em `deploy/`. Na VPS, verifique o serviço com `systemctl status termchat.service` e os logs com `journalctl -u termchat.service -n 50 --no-pager`.
 
+### Executável para Windows
+
+O cliente `TermChat.exe` já vem configurado para `chat.rittech.com.br:8765`. Abra-o com duplo clique para usar o chat no terminal. O ID fica salvo no perfil do Windows em `~/.termchat/identity.json` e permanece o mesmo nas próximas execuções.
+
+Para gerar o executável no Windows, execute `powershell -ExecutionPolicy Bypass -File .\build_windows.ps1` na pasta do projeto. O arquivo resultante fica em `dist/TermChat.exe`. O build usa PyInstaller; quem recebe o `.exe` não precisa instalar Python.
+
+As versões publicadas ficam na página de Releases do GitHub. O workflow em `.github/workflows/release-windows.yml` gera e anexa o executável quando uma tag `v*` é enviada.
+
 Esta primeira versão não tem mensagens offline, histórico, busca de usuários ou criptografia de ponta a ponta. A VPS consegue ler as mensagens durante a retransmissão. Não compartilhe `identity.json` nem inclua o banco de dados e a chave TLS no repositório.
 
 ## Testes

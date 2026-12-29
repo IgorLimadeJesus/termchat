@@ -10,3 +10,7 @@ bob.json
 *.pem
 *.key
 .env
+.venv-build/
+build/
+dist/
+*.spec
